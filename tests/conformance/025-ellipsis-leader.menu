@@ -1,0 +1,11 @@
+@menumarkup: 0.1
+@name: Test
+@hours: Daily 11:00-21:00
+
+## Coffee
+@sizes: Small | Large
+
+- Latte … 5.45 | 5.95
+- Mocha ……… 6
+- Wait… What? … 9
+  + Oat milk … 0.75

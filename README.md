@@ -39,7 +39,7 @@ Wood-fired. Gluten-free crust available.
 |---|---|
 | `@key: value` | Metadata (restaurant, or the current menu/section). `@menumarkup`, `@name` and `@hours` are required |
 | `#` / `##` / `###` | Menu / section / subsection |
-| `- Name ... price [tags]` | Item |
+| `- Name ... price [tags]` | Item (`–`/`—` and `…` also accepted; `-` and `...` preferred) |
 | *indented* text | Item description |
 | *indented* `+ Name ... price` | Paid add-on |
 | *indented* `* Name ... +price` | Choose-one option |

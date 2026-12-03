@@ -1,0 +1,9 @@
+@menumarkup: 0.1
+@name: Test
+@hours: Daily 11:00-21:00
+
+## Notes
+–no space after the dash is section text.
+
+- Soup ... 6
+  – An indented dash line is part of the description.

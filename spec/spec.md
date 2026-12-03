@@ -40,7 +40,7 @@ A line is classified by its leading characters (after stripping leading whitespa
 |---|---|---|
 | `@key:` | Directive (metadata) | `@hours: Daily 17:00-22:00` |
 | `#`, `##`, `###` | Heading | `## Antipasti` |
-| `- ` | Item | `- Bruschetta ... 9.50 [v]` |
+| `- ` (or `– `, `— `) | Item | `- Bruschetta ... 9.50 [v]` |
 | *(indented)* `+ ` | Add-on | `  + Avocado ... 2` |
 | *(indented)* `* ` | Option choice | `  * Fries` |
 | *(indented)* other text | Item description | `  Grilled bread, tomato.` |
@@ -135,8 +135,9 @@ Unknown keys must be preserved by parsers and ignored by renderers. Non-standard
 - Name ... price [tags]
 ```
 
-- **Name**: everything between `- ` and the price leader.
-- **Price leader**: three or more dots with whitespace on both sides (` ... `). If several appear, the **last** one separates name from price. Contributors may use more dots to align prices visually.
+- **Item marker**: a hyphen and a space (`- `) at the start of an unindented line. Parsers must also accept an en dash (`– `) or em dash (`— `) followed by a space, because word processors, phones and websites often turn typed hyphens into dashes. The hyphen is the canonical form: write it, and expect tools to suggest it.
+- **Name**: everything between the item marker and the price leader.
+- **Price leader**: three or more dots, or the single ellipsis character `…`, with whitespace on both sides (` ... ` or ` … `). If several appear, the **last** one separates name from price. Contributors may use more dots to align prices visually. Three dots is the canonical form.
 - **Price**: optional (see §7). An item with no leader has no price, or inherits `@price`.
 - **Tags**: optional, in square brackets, anywhere on the line (end is conventional). See §8.
 
@@ -222,7 +223,7 @@ Any other lowercase word (letters, digits, hyphens, `:`) is allowed. Renderers s
 
 ## 10. Escaping
 
-A backslash makes the next character literal: `\[`, `\...`, `\-` at line start, `\@`, `\#`, `\>`.
+A backslash makes the next character literal: `\[`, `\...`, `\…`, `\-` (or `\–`, `\—`) at line start, `\@`, `\#`, `\>`.
 
 ## 11. Data model
 
@@ -281,4 +282,4 @@ This specification is licensed under the [Creative Commons Attribution 4.0 Inter
 
 | Version | Date | Notes |
 |---|---|---|
-| 0.1 | 2026-12-03 | First draft. Revised the same day: header `@hours` required with a defined format (§5.3); multi-prices displayed with `\|` (§7.1) |
+| 0.1 | 2026-12-03 | First draft. Revised the same day: header `@hours` required with a defined format (§5.3); multi-prices displayed with `\|` (§7.1); en/em dash item markers and `…` price leaders accepted (§6) |
