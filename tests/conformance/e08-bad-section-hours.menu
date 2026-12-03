@@ -1,0 +1,9 @@
+@menumarkup: 0.1
+@name: Test
+@hours: Daily 11:00-21:00
+
+# Lunch
+@hours: Weekdays 11-3
+
+## Mains
+- Burger ... 12

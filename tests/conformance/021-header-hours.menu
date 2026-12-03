@@ -1,0 +1,9 @@
+@menumarkup: 0.1
+@name: Test
+@hours: Tue-Sun 11:00-14:00, 17:00-22:00; Mon closed
+
+# Brunch
+@hours: Sat,Sun 09:00-14:00
+
+## Eggs
+- Benedict ... 17

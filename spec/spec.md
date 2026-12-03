@@ -17,6 +17,7 @@ MenuMarkup is an open, plain-text format for restaurant menus. A MenuMarkup file
 ```
 @menumarkup: 0.1
 @name: Luigi's Trattoria
+@hours: Daily 11:00-22:00
 @currency: USD
 
 # Lunch
@@ -83,6 +84,7 @@ A directive applies to the **scope it appears in**: before any heading it descri
 |---|---|---|
 | `menumarkup` | **yes** (first line) | Spec version, e.g. `0.1` |
 | `name` | **yes** | Restaurant name |
+| `hours` | **yes** | When the restaurant is open. Format in §5.3 |
 | `address` | recommended | Street address, one line |
 | `phone` | | E.164 preferred, e.g. `+1 916-555-0100` |
 | `website` | | URL |
@@ -96,13 +98,34 @@ A directive applies to the **scope it appears in**: before any heading it descri
 
 | Key | Meaning | Example |
 |---|---|---|
-| `hours` | When this menu/section is available | `@hours: Mon-Fri 11:00-15:00` |
+| `hours` | When this menu/section is served, if narrower than the restaurant's hours | `@hours: Mon-Fri 11:00-15:00` |
 | `sizes` | Column labels for multi-price items, separated by `\|` | `@sizes: Glass \| Bottle` |
 | `price` | Default price for items in scope that list none | `@price: 4` |
 
-`hours` uses 24-hour `HH:MM-HH:MM` ranges, day ranges `Mon-Fri`, lists `Sat,Sun`, or `Daily`. Multiple windows: `Mon-Fri 11:00-15:00; Sat 10:00-14:00`.
+### 5.3 Hours format
 
-### 5.3 Extensions
+`@hours` is required in the header and optional on menus and sections. Every `@hours` value, wherever it appears, must follow this format; a parser rejects anything else.
+
+```
+hours   = "varies" | window *( ";" window )
+window  = days ( ranges | "closed" )
+days    = "Daily" | day [ "-" day ] *( "," day [ "-" day ] )
+day     = "Mon" | "Tue" | "Wed" | "Thu" | "Fri" | "Sat" | "Sun"
+ranges  = time "-" time *( "," time "-" time )
+time    = HH ":" MM         ; 24-hour, 00:00 to 24:00
+```
+
+Spaces around `;` and after commas are optional.
+
+| Example | Meaning |
+|---|---|
+| `Daily 08:00-16:00` | Every day, 8 am to 4 pm |
+| `Mon-Fri 11:00-15:00; Sat,Sun 09:00-14:00` | Different weekday and weekend hours |
+| `Tue-Sun 11:00-14:00, 17:00-22:00; Mon closed` | Closed between lunch and dinner, and on Mondays |
+| `Fri-Sat 18:00-02:00` | An end time earlier than the start time runs past midnight |
+| `varies` | Hours change (food trucks, seasonal stands); say more in a note |
+
+### 5.4 Extensions
 
 Unknown keys must be preserved by parsers and ignored by renderers. Non-standard keys should be prefixed `x-`, e.g. `@x-instagram: luigis`.
 
@@ -155,6 +178,18 @@ Rules:
 - Decimal separator is `.`. No thousands separators.
 - Multi-price items should have exactly as many columns as the section's `@sizes`. A blank column is not allowed; use `-` to mark "not available in this size" *(proposed, see §12)*.
 
+### 7.1 Displaying multiple prices
+
+The `|` between prices is part of how the menu reads, not just syntax. A renderer showing a multi-price item must separate the prices with ` | `, and must show the `@sizes` labels the same way, with each label lined up over its price column:
+
+```
+                                                       10" | 14"
+Margherita [v] .......................................  14 |  19
+  + Extra cheese .....................................   2 |   3
+```
+
+Each column is as wide as its widest label or price, with values right-aligned so decimal amounts line up.
+
 ## 8. Tags
 
 Square brackets containing one or more tags separated by commas or spaces: `[v, gf]`, `[v][gf]`. Tags are case-insensitive.
@@ -198,7 +233,7 @@ A conforming parser produces this structure (shown as JSON):
 ```json
 {
   "menumarkup": "0.1",
-  "meta": { "name": "...", "currency": "USD" },
+  "meta": { "name": "...", "hours": "Daily 11:00-22:00", "currency": "USD" },
   "notes": ["..."],
   "menus": [{
     "title": "Lunch",
@@ -225,7 +260,7 @@ Prices are kept as strings so `MP`, `42+` and `12-16` survive unchanged.
 Inherited directives (`@price`, `@sizes`, `@hours`) stay in the `attrs` of the scope where they were written; parsers do not copy them into each item. Consumers resolve an item's effective value by walking up: item → section → menu → document.
 
 ### 11.1 Errors
-A parser **must** reject: a missing `@menumarkup` line; an item outside a section; an indented line with no item above it; a malformed price after a leader; description text before the first heading. Everything else is tolerated.
+A parser **must** reject: a missing `@menumarkup` line; a missing header `@hours`; an `@hours` value that doesn't follow §5.3; an item outside a section; an indented line with no item above it; a malformed price after a leader; description text before the first heading. Everything else is tolerated.
 
 ## 12. Open questions for v0.2
 
@@ -236,7 +271,7 @@ A parser **must** reject: a missing `@menumarkup` line; an item outside a sectio
 5. **Price history**: should `updated` live per item for crowd-sourced freshness?
 6. **Identity**: a stable restaurant ID (e.g. OpenStreetMap node) for deduplication across contributors.
 7. **File extension**: `.menu` vs. `.mmu`. Checking for conflicts with existing registrations.
-8. **Canonical formatter**: a standard pretty-print (column width, dot-leader alignment) so every menu on the site looks consistent.
+8. **Canonical formatter**: a full standard pretty-print (column width, dot-leader alignment) so every menu looks consistent. §7.1 covers multi-price display; the rest is open.
 
 ## 13. License
 
@@ -246,4 +281,4 @@ This specification is licensed under the [Creative Commons Attribution 4.0 Inter
 
 | Version | Date | Notes |
 |---|---|---|
-| 0.1 | 2026-12-03 | First draft |
+| 0.1 | 2026-12-03 | First draft. Revised the same day: header `@hours` required with a defined format (§5.3); multi-prices displayed with `\|` (§7.1) |

@@ -2,6 +2,7 @@
   "menumarkup": "0.1",
   "meta": {
     "name": "Taqueria Uno",
+    "hours": "Daily 11:00-21:00",
     "address": "1 Main St",
     "currency": "USD",
     "x-instagram": "taqueriauno"

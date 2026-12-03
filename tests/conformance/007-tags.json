@@ -1,7 +1,8 @@
 {
   "menumarkup": "0.1",
   "meta": {
-    "name": "Test"
+    "name": "Test",
+    "hours": "Daily 11:00-21:00"
   },
   "notes": [],
   "menus": [
