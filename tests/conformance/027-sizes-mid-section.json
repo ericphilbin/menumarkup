@@ -1,0 +1,60 @@
+{
+  "menumarkup": "0.1",
+  "meta": {
+    "name": "Test",
+    "hours": "Daily 07:00-15:00"
+  },
+  "notes": [],
+  "menus": [
+    {
+      "title": null,
+      "sections": [
+        {
+          "title": "Coffee",
+          "level": 2,
+          "items": [
+            {
+              "name": "Espresso",
+              "price": "3.95"
+            },
+            {
+              "name": "Cortado",
+              "price": "4.45"
+            },
+            {
+              "name": "Drip Coffee",
+              "price": [
+                "3.95",
+                "4.45"
+              ],
+              "sizes": [
+                "12 oz",
+                "16 oz"
+              ],
+              "addons": [
+                {
+                  "name": "Extra shot",
+                  "price": [
+                    "1",
+                    "1"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Latte",
+              "price": [
+                "5.45",
+                "5.95"
+              ],
+              "sizes": [
+                "12 oz",
+                "16 oz"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

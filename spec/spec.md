@@ -99,8 +99,21 @@ A directive applies to the **scope it appears in**: before any heading it descri
 | Key | Meaning | Example |
 |---|---|---|
 | `hours` | When this menu/section is served, if narrower than the restaurant's hours | `@hours: Mon-Fri 11:00-15:00` |
-| `sizes` | Column labels for multi-price items, separated by `\|` | `@sizes: Glass \| Bottle` |
+| `sizes` | Column labels for the multi-price items that follow, separated by `\|`. Positional (see below) | `@sizes: Glass \| Bottle` |
 | `price` | Default price for items in scope that list none | `@price: 4` |
+
+**`@sizes` is positional.** Inside a section, it applies to the items written *after* it, until the next `@sizes` line or the end of the section. Put it where the sizes start on the printed menu: single-size items can come first, and one section can switch between size sets.
+
+```
+## Coffee
+- Espresso ... 3.95
+- Cortado ... 4.45
+@sizes: 12 oz | 16 oz
+- Drip Coffee ... 3.95 | 4.45
+- Latte ... 5.45 | 5.95
+```
+
+A `@sizes` on a menu (after a `#` heading, before its first section) applies from the start of every section in that menu, until a section sets its own.
 
 ### 5.3 Hours format
 
@@ -177,11 +190,11 @@ Choices without a price are included. A price on a choice is a difference from t
 
 Rules:
 - Decimal separator is `.`. No thousands separators.
-- Multi-price items should have exactly as many columns as the section's `@sizes`. A blank column is not allowed; use `-` to mark "not available in this size" *(proposed, see §12)*.
+- Multi-price items should have exactly as many columns as the `@sizes` in effect for them. A blank column is not allowed; use `-` to mark "not available in this size" *(proposed, see §12)*.
 
 ### 7.1 Displaying multiple prices
 
-The `|` between prices is part of how the menu reads, not just syntax. A renderer showing a multi-price item must separate the prices with ` | `, and must show the `@sizes` labels the same way, with each label lined up over its price column:
+The `|` between prices is part of how the menu reads, not just syntax. A renderer showing a multi-price item must separate the prices with ` | `, and must show the `@sizes` labels the same way, with each label lined up over its price column. The labels appear where the `@sizes` line was written, immediately before the first item it applies to, and again wherever the sizes change:
 
 ```
                                                        10" | 14"
@@ -189,7 +202,7 @@ Margherita [v] .......................................  14 |  19
   + Extra cheese .....................................   2 |   3
 ```
 
-Each column is as wide as its widest label or price, with values right-aligned so decimal amounts line up.
+Each column is as wide as its widest label or price among the items that share those sizes, with values right-aligned so decimal amounts line up.
 
 ## 8. Tags
 
@@ -241,11 +254,11 @@ A conforming parser produces this structure (shown as JSON):
     "attrs": { "hours": "Mon-Fri 11:00-15:00" },
     "sections": [{
       "title": "Pizza", "level": 2,
-      "attrs": { "sizes": ["10\"", "14\""] },
       "description": "...",
       "items": [{
         "name": "Margherita",
         "price": ["14", "19"],
+        "sizes": ["10\"", "14\""],
         "tags": ["v"],
         "description": "...",
         "addons": [{ "name": "Extra cheese", "price": ["2", "3"] }],
@@ -258,7 +271,9 @@ A conforming parser produces this structure (shown as JSON):
 
 Prices are kept as strings so `MP`, `42+` and `12-16` survive unchanged.
 
-Inherited directives (`@price`, `@sizes`, `@hours`) stay in the `attrs` of the scope where they were written; parsers do not copy them into each item. Consumers resolve an item's effective value by walking up: item → section → menu → document.
+Inherited directives (`@price`, `@hours`) stay in the `attrs` of the scope where they were written; parsers do not copy them into each item. Consumers resolve an item's effective value by walking up: item → section → menu → document.
+
+`@sizes` is the exception, because it is positional: a parser records the size labels in effect on **each item** as `"sizes"`. Items before any `@sizes` have no `"sizes"` key. A menu-level `@sizes` also stays in that menu's `attrs`.
 
 ### 11.1 Errors
 A parser **must** reject: a missing `@menumarkup` line; a missing header `@hours`; an `@hours` value that doesn't follow §5.3; an item outside a section; an indented line with no item above it; a malformed price after a leader; description text before the first heading. Everything else is tolerated.
@@ -282,4 +297,4 @@ This specification is licensed under the [Creative Commons Attribution 4.0 Inter
 
 | Version | Date | Notes |
 |---|---|---|
-| 0.1 | 2026-12-03 | First draft. Revised the same day: header `@hours` required with a defined format (§5.3); multi-prices displayed with `\|` (§7.1); en/em dash item markers and `…` price leaders accepted (§6) |
+| 0.1 | 2026-12-03 | First draft. Revised the same day: header `@hours` required with a defined format (§5.3); multi-prices displayed with `\|` (§7.1); en/em dash item markers and `…` price leaders accepted (§6); `@sizes` made positional (§5.2) |

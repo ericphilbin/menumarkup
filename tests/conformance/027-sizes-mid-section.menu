@@ -1,0 +1,12 @@
+@menumarkup: 0.1
+@name: Test
+@hours: Daily 07:00-15:00
+
+## Coffee
+
+- Espresso ... 3.95
+- Cortado ... 4.45
+@sizes: 12 oz | 16 oz
+- Drip Coffee ... 3.95 | 4.45
+  + Extra shot ... 1 | 1
+- Latte ... 5.45 | 5.95

@@ -18,15 +18,27 @@
               "price": [
                 "5.45",
                 "5.95"
+              ],
+              "sizes": [
+                "Small",
+                "Large"
               ]
             },
             {
               "name": "Mocha",
-              "price": "6"
+              "price": "6",
+              "sizes": [
+                "Small",
+                "Large"
+              ]
             },
             {
               "name": "Wait… What?",
               "price": "9",
+              "sizes": [
+                "Small",
+                "Large"
+              ],
               "addons": [
                 {
                   "name": "Oat milk",
@@ -34,13 +46,7 @@
                 }
               ]
             }
-          ],
-          "attrs": {
-            "sizes": [
-              "Small",
-              "Large"
-            ]
-          }
+          ]
         }
       ]
     }

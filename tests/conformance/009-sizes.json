@@ -19,16 +19,14 @@
                 "4",
                 "4.75",
                 "5.50"
+              ],
+              "sizes": [
+                "Small",
+                "Medium",
+                "Large"
               ]
             }
-          ],
-          "attrs": {
-            "sizes": [
-              "Small",
-              "Medium",
-              "Large"
-            ]
-          }
+          ]
         }
       ]
     }

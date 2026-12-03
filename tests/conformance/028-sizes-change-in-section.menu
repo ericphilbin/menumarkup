@@ -1,0 +1,12 @@
+@menumarkup: 0.1
+@name: Test
+@hours: Daily 07:00-15:00
+
+## Drinks
+@sizes: Small | Large
+- Lemonade ... 3 | 4.50
+@sizes: Glass | Carafe | Bottle
+- House Red ... 9 | 20 | 34
+
+## Snacks
+- Chips ... 2

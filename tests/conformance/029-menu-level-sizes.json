@@ -1,0 +1,55 @@
+{
+  "menumarkup": "0.1",
+  "meta": {
+    "name": "Test",
+    "hours": "Daily 07:00-15:00"
+  },
+  "notes": [],
+  "menus": [
+    {
+      "title": "Pizza",
+      "sections": [
+        {
+          "title": "Classic",
+          "level": 2,
+          "items": [
+            {
+              "name": "Cheese",
+              "price": [
+                "12",
+                "16"
+              ],
+              "sizes": [
+                "10\"",
+                "14\""
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Party",
+          "level": 2,
+          "items": [
+            {
+              "name": "Supreme",
+              "price": [
+                "26",
+                "34"
+              ],
+              "sizes": [
+                "18\"",
+                "24\""
+              ]
+            }
+          ]
+        }
+      ],
+      "attrs": {
+        "sizes": [
+          "10\"",
+          "14\""
+        ]
+      }
+    }
+  ]
+}

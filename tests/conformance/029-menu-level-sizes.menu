@@ -1,0 +1,13 @@
+@menumarkup: 0.1
+@name: Test
+@hours: Daily 07:00-15:00
+
+# Pizza
+@sizes: 10" | 14"
+
+## Classic
+- Cheese ... 12 | 16
+
+## Party
+@sizes: 18" | 24"
+- Supreme ... 26 | 34
