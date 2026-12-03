@@ -1,0 +1,25 @@
+{
+  "menumarkup": "0.1",
+  "meta": {
+    "name": "Test"
+  },
+  "notes": [],
+  "menus": [
+    {
+      "title": null,
+      "sections": [
+        {
+          "title": "Mains",
+          "level": 2,
+          "items": [
+            {
+              "name": "Stew",
+              "price": "14",
+              "description": "Slow-cooked."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

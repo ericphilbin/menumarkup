@@ -1,0 +1,10 @@
+@menumarkup: 0.1
+@name: Test
+
+## Tagged
+
+- Salad ... 10 [v, gf]
+- Tofu ... 12 [vg][df]
+- Wings ... 14 [spicy:3]
+- Special [new] ... 15
+- Mixed Case ... 8 [GF]

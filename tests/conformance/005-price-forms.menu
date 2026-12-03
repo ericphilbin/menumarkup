@@ -1,0 +1,12 @@
+@menumarkup: 0.1
+@name: Test
+
+## Prices
+
+- Decimal ... 9.50
+- Symbol ... $12
+- Euro ... €8
+- Market ... MP
+- Range ... 12-16
+- Starting at ... 42+
+- No price

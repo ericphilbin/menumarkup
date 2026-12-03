@@ -1,0 +1,7 @@
+@menumarkup: 0.1
+@name: Test
+
+## Coffee
+@sizes: Small | Medium | Large
+
+- Latte ... 4 | 4.75 | 5.50

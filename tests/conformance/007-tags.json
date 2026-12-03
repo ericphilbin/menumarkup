@@ -1,0 +1,57 @@
+{
+  "menumarkup": "0.1",
+  "meta": {
+    "name": "Test"
+  },
+  "notes": [],
+  "menus": [
+    {
+      "title": null,
+      "sections": [
+        {
+          "title": "Tagged",
+          "level": 2,
+          "items": [
+            {
+              "name": "Salad",
+              "price": "10",
+              "tags": [
+                "v",
+                "gf"
+              ]
+            },
+            {
+              "name": "Tofu",
+              "price": "12",
+              "tags": [
+                "vg",
+                "df"
+              ]
+            },
+            {
+              "name": "Wings",
+              "price": "14",
+              "tags": [
+                "spicy:3"
+              ]
+            },
+            {
+              "name": "Special",
+              "price": "15",
+              "tags": [
+                "new"
+              ]
+            },
+            {
+              "name": "Mixed Case",
+              "price": "8",
+              "tags": [
+                "gf"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

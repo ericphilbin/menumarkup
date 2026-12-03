@@ -1,0 +1,49 @@
+{
+  "menumarkup": "0.1",
+  "meta": {
+    "name": "Test"
+  },
+  "notes": [],
+  "menus": [
+    {
+      "title": "Lunch",
+      "sections": [
+        {
+          "title": "Salads",
+          "level": 2,
+          "items": [
+            {
+              "name": "Caesar",
+              "price": "11"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Dinner",
+      "sections": [
+        {
+          "title": "Steaks",
+          "level": 2,
+          "items": [
+            {
+              "name": "Ribeye",
+              "price": "38"
+            }
+          ]
+        },
+        {
+          "title": "Sides",
+          "level": 3,
+          "items": [
+            {
+              "name": "Fries",
+              "price": "5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

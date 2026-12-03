@@ -1,0 +1,27 @@
+{
+  "menumarkup": "0.1",
+  "meta": {
+    "name": "Taqueria Uno",
+    "address": "1 Main St",
+    "currency": "USD",
+    "x-instagram": "taqueriauno"
+  },
+  "notes": [],
+  "menus": [
+    {
+      "title": null,
+      "sections": [
+        {
+          "title": "Tacos",
+          "level": 2,
+          "items": [
+            {
+              "name": "Al Pastor",
+              "price": "4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "menumarkup": "0.1",
+  "meta": {
+    "name": "Test"
+  },
+  "notes": [],
+  "menus": [
+    {
+      "title": null,
+      "sections": [
+        {
+          "title": "Burgers",
+          "level": 2,
+          "items": [
+            {
+              "name": "Classic",
+              "price": "13",
+              "addons": [
+                {
+                  "name": "Bacon",
+                  "price": "2"
+                },
+                {
+                  "name": "Avocado",
+                  "price": "2.50",
+                  "tags": [
+                    "vg"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

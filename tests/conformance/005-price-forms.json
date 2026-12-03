@@ -1,0 +1,47 @@
+{
+  "menumarkup": "0.1",
+  "meta": {
+    "name": "Test"
+  },
+  "notes": [],
+  "menus": [
+    {
+      "title": null,
+      "sections": [
+        {
+          "title": "Prices",
+          "level": 2,
+          "items": [
+            {
+              "name": "Decimal",
+              "price": "9.50"
+            },
+            {
+              "name": "Symbol",
+              "price": "$12"
+            },
+            {
+              "name": "Euro",
+              "price": "€8"
+            },
+            {
+              "name": "Market",
+              "price": "MP"
+            },
+            {
+              "name": "Range",
+              "price": "12-16"
+            },
+            {
+              "name": "Starting at",
+              "price": "42+"
+            },
+            {
+              "name": "No price"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

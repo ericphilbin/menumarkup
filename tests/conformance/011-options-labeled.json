@@ -1,0 +1,41 @@
+{
+  "menumarkup": "0.1",
+  "meta": {
+    "name": "Test"
+  },
+  "notes": [],
+  "menus": [
+    {
+      "title": null,
+      "sections": [
+        {
+          "title": "Bowls",
+          "level": 2,
+          "items": [
+            {
+              "name": "Poke Bowl",
+              "price": "16",
+              "options": [
+                {
+                  "label": "Choose a base",
+                  "choices": [
+                    {
+                      "name": "White rice"
+                    },
+                    {
+                      "name": "Brown rice"
+                    },
+                    {
+                      "name": "Greens",
+                      "price": "+1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
