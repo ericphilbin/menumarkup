@@ -43,13 +43,25 @@ A line is classified by its leading characters (after stripping leading whitespa
 | `- ` (or `– `, `— `) | Item | `- Bruschetta ... 9.50 [v]` |
 | *(indented)* `+ ` | Add-on | `  + Avocado ... 2` |
 | *(indented)* `* ` | Option choice | `  * Fries` |
-| *(indented)* other text | Item description | `  Grilled bread, tomato.` |
+| *(indented)* other text | Item description, or section/menu description when no item is above it | `  Grilled bread, tomato.` |
 | `> ` | Note | `> 18% gratuity for 8+.` |
 | `//` | Comment (not rendered) | `// price unverified` |
 | other text | Section/menu description | `Served with a side.` |
 | blank | Separator | |
 
 **Indentation** means one or more spaces or a tab. Two spaces is recommended.
+
+**Indented descriptions under headings.** An indented text line describes the nearest item above it. If there is no item above it in the current section or menu (it comes right after a heading, a directive or a note), it describes that section or menu instead, exactly like unindented description text. Both forms can be mixed:
+
+```
+## Cafe Sandwiches
+  Served with chips or side green salad.
+
+- Ham & Brie ... 16.95
+  Dijon mustard, peach-pepper jam & arugula.
+```
+
+Indented `+ ` and `* ` lines still need an item above them.
 
 ## 4. Document structure
 
@@ -182,7 +194,7 @@ Choices without a price are included. A price on a choice is a difference from t
 |---|---|
 | `14`, `14.50` | Amount in the document currency |
 | `$14`, `€14` | Amount with symbol (allowed; `@currency` preferred) |
-| `12-16` | Range |
+| `12-16` | Range. `12–16` (en dash) and `12—16` (em dash) are also accepted; parsers normalize them to a hyphen |
 | `42+` | Starting at |
 | `+2` | Price difference (choices, add-ons) |
 | `MP` | Market price / ask server |
@@ -276,7 +288,7 @@ Inherited directives (`@price`, `@hours`) stay in the `attrs` of the scope where
 `@sizes` is the exception, because it is positional: a parser records the size labels in effect on **each item** as `"sizes"`. Items before any `@sizes` have no `"sizes"` key. A menu-level `@sizes` also stays in that menu's `attrs`.
 
 ### 11.1 Errors
-A parser **must** reject: a missing `@menumarkup` line; a missing header `@hours`; an `@hours` value that doesn't follow §5.3; an item outside a section; an indented line with no item above it; a malformed price after a leader; description text before the first heading. Everything else is tolerated.
+A parser **must** reject: a missing `@menumarkup` line; a missing header `@hours`; an `@hours` value that doesn't follow §5.3; an item outside a section; an indented `+ ` or `* ` line with no item above it; a malformed price after a leader; description text, indented or not, before the first heading. Everything else is tolerated.
 
 ## 12. Open questions for v0.2
 
@@ -297,4 +309,4 @@ This specification is licensed under the [Creative Commons Attribution 4.0 Inter
 
 | Version | Date | Notes |
 |---|---|---|
-| 0.1 | 2026-12-03 | First draft. Revised the same day: header `@hours` required with a defined format (§5.3); multi-prices displayed with `\|` (§7.1); en/em dash item markers and `…` price leaders accepted (§6); `@sizes` made positional (§5.2) |
+| 0.1 | 2026-12-03 | First draft. Revised the same day: header `@hours` required with a defined format (§5.3); multi-prices displayed with `\|` (§7.1); en/em dash item markers and `…` price leaders accepted (§6); `@sizes` made positional (§5.2); indented description lines allowed under headings (§3); dashes accepted in price ranges (§7) |

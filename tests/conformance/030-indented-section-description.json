@@ -1,0 +1,39 @@
+{
+  "menumarkup": "0.1",
+  "meta": {
+    "name": "Test",
+    "hours": "Daily 11:00-21:00"
+  },
+  "notes": [],
+  "menus": [
+    {
+      "title": "Lunch",
+      "sections": [
+        {
+          "title": "Cafe Sandwiches",
+          "level": 2,
+          "items": [
+            {
+              "name": "Ham & Brie",
+              "price": "16.95",
+              "description": "Dijon mustard, peach-pepper jam & arugula."
+            }
+          ],
+          "description": "Served with chips or side green salad."
+        },
+        {
+          "title": "Soups",
+          "level": 2,
+          "items": [
+            {
+              "name": "Soup of the Day",
+              "price": "6.95"
+            }
+          ],
+          "description": "Made daily. Ask about today's soup."
+        }
+      ],
+      "description": "Served until 3 pm."
+    }
+  ]
+}

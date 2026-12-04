@@ -1,0 +1,44 @@
+{
+  "menumarkup": "0.1",
+  "meta": {
+    "name": "Test",
+    "hours": "Daily 07:00-15:00"
+  },
+  "notes": [],
+  "menus": [
+    {
+      "title": null,
+      "sections": [
+        {
+          "title": "Bakery",
+          "level": 2,
+          "items": [
+            {
+              "name": "Pastries",
+              "price": "4.95-7.95"
+            },
+            {
+              "name": "Scones",
+              "price": "5.95-7.95"
+            },
+            {
+              "name": "Cakes",
+              "price": "30-45"
+            },
+            {
+              "name": "Pie",
+              "price": [
+                "4-5",
+                "24-28"
+              ],
+              "sizes": [
+                "Slice",
+                "Whole"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

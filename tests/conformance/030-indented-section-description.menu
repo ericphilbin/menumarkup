@@ -1,0 +1,17 @@
+@menumarkup: 0.1
+@name: Test
+@hours: Daily 11:00-21:00
+
+# Lunch
+  Served until 3 pm.
+
+## Cafe Sandwiches
+  Served with chips or side green salad.
+
+- Ham & Brie ... 16.95
+  Dijon mustard, peach-pepper jam & arugula.
+
+## Soups
+Made daily.
+  Ask about today's soup.
+- Soup of the Day ... 6.95
