@@ -21,7 +21,7 @@ MenuMarkup is an open, plain-text format for restaurant menus. A MenuMarkup file
 @currency: USD
 
 # Lunch
-@hours: Mon-Fri 11:00-15:00
+@hours: Mo-Fr 11:00-15:00
 
 ## Pizza
 Wood-fired. Gluten-free crust available.
@@ -112,7 +112,7 @@ A directive applies to the **scope it appears in**: before any heading it descri
 
 | Key | Meaning | Example |
 |---|---|---|
-| `hours` | When this menu/section is served, if narrower than the restaurant's hours | `@hours: Mon-Fri 11:00-15:00` |
+| `hours` | When this menu/section is served, if narrower than the restaurant's hours | `@hours: Mo-Fr 11:00-15:00` |
 | `sizes` | Column labels for the multi-price items that follow, separated by `\|`. Positional (see below) | `@sizes: Glass \| Bottle` |
 | `price` | Default price for items in scope that list none | `@price: 4` |
 
@@ -137,19 +137,19 @@ A `@sizes` on a menu (after a `#` heading, before its first section) applies fro
 hours   = "varies" | window *( ";" window )
 window  = days ( ranges | "closed" )
 days    = "Daily" | day [ "-" day ] *( "," day [ "-" day ] )
-day     = "Mon" | "Tue" | "Wed" | "Thu" | "Fri" | "Sat" | "Sun"
+day     = "Mo" | "Tu" | "We" | "Th" | "Fr" | "Sa" | "Su"
 ranges  = time "-" time *( "," time "-" time )
 time    = HH ":" MM         ; 24-hour, 00:00 to 24:00
 ```
 
-Spaces around `;` and after commas are optional.
+Days are two-letter codes, `Mo Tu We Th Fr Sa Su`, the same codes OpenStreetMap uses for opening hours. Three-letter forms such as `Mon` are not accepted. Spaces around `;` and after commas are optional.
 
 | Example | Meaning |
 |---|---|
 | `Daily 08:00-16:00` | Every day, 8 am to 4 pm |
-| `Mon-Fri 11:00-15:00; Sat,Sun 09:00-14:00` | Different weekday and weekend hours |
-| `Tue-Sun 11:00-14:00, 17:00-22:00; Mon closed` | Closed between lunch and dinner, and on Mondays |
-| `Fri-Sat 18:00-02:00` | An end time earlier than the start time runs past midnight |
+| `Mo-Fr 11:00-15:00; Sa,Su 09:00-14:00` | Different weekday and weekend hours |
+| `Tu-Su 11:00-14:00, 17:00-22:00; Mo closed` | Closed between lunch and dinner, and on Mondays |
+| `Fr-Sa 18:00-02:00` | An end time earlier than the start time runs past midnight |
 | `varies` | Hours change (food trucks, seasonal stands); say more in a note |
 
 ### 5.4 Extensions
@@ -265,7 +265,7 @@ A conforming parser produces this structure (shown as JSON):
   "notes": ["..."],
   "menus": [{
     "title": "Lunch",
-    "attrs": { "hours": "Mon-Fri 11:00-15:00" },
+    "attrs": { "hours": "Mo-Fr 11:00-15:00" },
     "sections": [{
       "title": "Pizza", "level": 2,
       "description": "...",
@@ -311,4 +311,4 @@ This specification is licensed under the [Creative Commons Attribution 4.0 Inter
 
 | Version | Date | Notes |
 |---|---|---|
-| 0.1 | 2026-12-03 | First draft. Revised the same day: header `@hours` required with a defined format (§5.3); multi-prices displayed with `\|` (§7.1); en/em dash item markers and `…` price leaders accepted (§6); `@sizes` made positional (§5.2); indented description lines allowed under headings (§3); dashes accepted in price ranges (§7); look-alike spaces treated as spaces (§3) |
+| 0.1 | 2026-12-03 | First draft. Revised the same day: header `@hours` required with a defined format (§5.3); multi-prices displayed with `\|` (§7.1); en/em dash item markers and `…` price leaders accepted (§6); `@sizes` made positional (§5.2); indented description lines allowed under headings (§3); dashes accepted in price ranges (§7); look-alike spaces treated as spaces (§3); two-letter day codes (§5.3) |

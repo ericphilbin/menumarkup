@@ -11,7 +11,7 @@ A MenuMarkup file reads like a printed menu in any text editor, and parses into 
 @currency: USD
 
 # Lunch
-@hours: Mon-Fri 11:00-15:00
+@hours: Mo-Fr 11:00-15:00
 
 ## Pizza
 Wood-fired. Gluten-free crust available.
@@ -47,7 +47,7 @@ Wood-fired. Gluten-free crust available.
 | `// text` | Comment for editors, never shown |
 
 Prices: `14` · `9.50` · `MP` · `12-16` · `42+` · `+2` · `14 | 19` (one per `@sizes` column)
-Hours: `Daily 08:00-16:00` · `Mon-Fri 11:00-15:00; Sat,Sun 09:00-14:00` · `Mon closed` · `varies`
+Hours: `Daily 08:00-16:00` · `Mo-Fr 11:00-15:00; Sa,Su 09:00-14:00` · `Mo closed` · `varies`
 Standard tags: `v` `vg` `gf` `df` `nuts` `shellfish` `raw` `spicy:1-3` `new` `popular` `seasonal`
 
 ## Try it
