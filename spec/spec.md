@@ -51,6 +51,8 @@ A line is classified by its leading characters (after stripping leading whitespa
 
 **Indentation** means one or more spaces or a tab. Two spaces is recommended.
 
+**Look-alike spaces.** Non-breaking spaces (U+00A0), figure spaces (U+2007) and narrow non-breaking spaces (U+202F) are treated as ordinary spaces everywhere in a file. They are invisible, and text copied from websites often contains them, so `–` followed by a non-breaking space is still an item marker.
+
 **Indented descriptions under headings.** An indented text line describes the nearest item above it. If there is no item above it in the current section or menu (it comes right after a heading, a directive or a note), it describes that section or menu instead, exactly like unindented description text. Both forms can be mixed:
 
 ```
@@ -309,4 +311,4 @@ This specification is licensed under the [Creative Commons Attribution 4.0 Inter
 
 | Version | Date | Notes |
 |---|---|---|
-| 0.1 | 2026-12-03 | First draft. Revised the same day: header `@hours` required with a defined format (§5.3); multi-prices displayed with `\|` (§7.1); en/em dash item markers and `…` price leaders accepted (§6); `@sizes` made positional (§5.2); indented description lines allowed under headings (§3); dashes accepted in price ranges (§7) |
+| 0.1 | 2026-12-03 | First draft. Revised the same day: header `@hours` required with a defined format (§5.3); multi-prices displayed with `\|` (§7.1); en/em dash item markers and `…` price leaders accepted (§6); `@sizes` made positional (§5.2); indented description lines allowed under headings (§3); dashes accepted in price ranges (§7); look-alike spaces treated as spaces (§3) |
